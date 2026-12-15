@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1a18">
+<title>Primal Human Fitness PT | 12-week Olympic lifting programmes</title>
+<meta name="description" content="12-week Olympic weightlifting programmes from Primal Human Fitness PT, written around your own maxes and delivered in an app that works out every load and shows a demo of every lift.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><i>P</i><span>Primal Human <span>Fitness PT</span></span></a>
+  <nav class="links"><a href="#programmes">Programmes</a><a href="#how">How it works</a><a href="#enquire">Enquire</a><a class="btn sm" href="app.html">Member login</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>12-week Olympic lifting programmes</h1>
+    <p>Snatch, clean &amp; jerk and strength work written in 12-week blocks around your own maxes. Every load is worked out for you in the app, and every lift has a demo.</p>
+    <div class="cta"><a class="btn" href="#programmes">See the programmes</a><a class="btn ghost" href="app.html">Member login</a></div>
+  </div>
+  <figure class="chart" aria-label="How a 12-week block builds">
+    <div class="phases"><span>Weeks 1–4 · Volume</span><span>Weeks 5–8 · Strength</span><span>Weeks 9–12 · Peak &amp; test</span></div>
+    <div class="bars" id="bars"></div>
+    <div class="wk" id="wk"></div>
+    <p>Average intensity per week, % of max. Lighter weeks 4 and 8 let you recover before the next push.</p>
+  </figure>
+</div></section>
+
+<section class="sec" id="programmes"><div class="wrap">
+  <h2>Pick your 12 weeks</h2>
+  <p class="lead">These are lifting programmes. They're judged on kilos on the bar, not before-and-after photos. You test your maxes in week 1 and again in week 12.</p>
+  <div class="progs" id="progs"></div>
+</div></section>
+
+<section class="sec how" id="how"><div class="wrap">
+  <h2>How the app works</h2>
+  <p class="lead">Log in on the website or the phone app and you'll see the same programme on both.</p>
+  <div class="steps">
+    <div class="st"><b>1</b><h3>Enter your maxes</h3><p>Snatch, clean &amp; jerk, squats and pulls. Change one and every load in your 12 weeks is worked out again.</p></div>
+    <div class="st"><b>2</b><h3>Loads by % or RPE</h3><p>Work is written as a % of your max or as an RPE. The app turns both into kilos and shows the plates to load.</p></div>
+    <div class="st"><b>3</b><h3>Tap a lift to log it</h3><p>Log kilos, reps and RPE set by set. A demo video of the movement plays under each section.</p></div>
+    <div class="st"><b>4</b><h3>Metcons and notes</h3><p>Conditioning is scored in the same session, and your notes go straight to your coach.</p></div>
+  </div>
+  <a class="btn" href="app.html">Member login</a>
+</div></section>
+
+<section class="sec enq" id="enquire"><div class="wrap">
+  <div><h2>Start your next 12 weeks</h2><p class="lead">Tell us your current numbers and what you're training for, and we'll come back to you about the right programme.</p></div>
+  <form id="enqf">
+    <label>Name<input name="name" required autocomplete="name" maxlength="80"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+    <label>Programme<select name="programme" id="enqp"></select></label>
+    <label>Current snatch and clean &amp; jerk, if you know them<input name="numbers" placeholder="e.g. 70 / 90 kg" maxlength="80"></label>
+    <label>Anything else<textarea name="message" maxlength="2000"></textarea></label>
+    <button class="btn" type="submit">Send enquiry</button>
+    <p class="hint" id="enqn" role="status" style="margin:0"></p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© Primal Human Fitness PT</span><span><a href="privacy.html">Privacy</a> · <a href="app.html">Member login</a></span></div></footer>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

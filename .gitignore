@@ -1,0 +1,4 @@
+node_modules/
+mobile/www/
+mobile/node_modules/
+.DS_Store
