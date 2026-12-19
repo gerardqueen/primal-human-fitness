@@ -104,6 +104,7 @@ def build(col):
         g.append(f'<g transform="translate({x} {y})">{svg_paths(loose(40 + i * 7, L), col)}</g>')
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{"".join(g)}</svg>'
 
-out = sys.argv[1] if len(sys.argv) > 1 else 'img'
-open(f'{out}/tattoo-page.svg', 'w').write(build('#5b8fe6'))          # sapphire
-open(f'{out}/tattoo-page-yellow.svg', 'w').write(build('#ffcd29'))   # yellow, ready if the brand switches
+if __name__ == '__main__':
+    out = sys.argv[1] if len(sys.argv) > 1 else 'img'
+    open(f'{out}/tattoo-page.svg', 'w').write(build('#5b8fe6'))          # sapphire
+    open(f'{out}/tattoo-page-yellow.svg', 'w').write(build('#ffcd29'))   # yellow, ready if the brand switches
