@@ -24,13 +24,12 @@ transparent background, and `img/icon.png` is the logo's double-triangle "A" in 
 use Permanent Marker (rough brush lettering like the logo, still easy to read), with Barlow for text and
 Barlow Condensed for numbers. Colours: black, off-white and golden yellow `#ffd200`, sampled from the Primal Human T-shirt print, with steel
 `#6f8096` as a quiet supporting tone (it marks the strength block on the chart and metcons in the app).
-The grey urban camo (`img/camo-dark.svg`, a seamless 480px tile) is one continuous background behind the whole
-page (`body.site`, `body.members`), so there are no panel edges between sections. The site is always dark.
+The background is plain black on every page (the site is always dark).
 
 ### Changing the brand colour
 
 The colour is set once at the top of `css/style.css` (`--brand`, `--brand-lit`, `--brand-ink`) and everything follows.
-The camo and logo run through every page, the logins included. (`tools/tattoo_pattern.py` can still draw the
+The logo and colours run through every page, the logins included. (`tools/tattoo_pattern.py` can still draw the
 tattoo-style lines that were tried and taken out, if they're ever wanted back.)
 
 ## Demo mode (now)

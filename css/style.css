@@ -1,6 +1,6 @@
 /* Primal Human Fitness PT: one stylesheet for the website and the members area. */
 /* Brand: black and white from the Primal Human logo (img/logo-white.png, img/logo-black.png), golden yellow (from the T-shirt print) to make it pop,
-   steel grey-blue as a quiet supporting tone, and one continuous grey urban camo (img/camo-dark.svg) behind the whole page. */
+   steel grey-blue as a quiet supporting tone, on a plain black background. */
 :root{
   /* BRAND COLOUR: the golden yellow from the Primal Human T-shirt print. Change it here and everything follows.
      --brand fills buttons and highlights, --brand-lit is for text on dark, --brand-ink is text on brand fills. */
@@ -15,11 +15,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}a{color:inherit}
 :focus-visible{outline:3px solid var(--hot-lit);outline-offset:2px}
 [hidden]{display:none!important}
-/* One continuous camo background down the whole page, so there are no panel edges between sections. */
-body.site{background:linear-gradient(rgba(11,11,11,.32),rgba(11,11,11,.32)),url(../img/camo-dark.svg) 0 0/480px;color:var(--bone)}
-body.members{background:linear-gradient(rgba(11,11,11,.62),rgba(11,11,11,.62)),url(../img/camo-dark.svg) 0 0/480px}
-/* Login screens (members and coaches): the camo a little brighter, as on the website */
-body.members.signed-out{background:linear-gradient(rgba(11,11,11,.32),rgba(11,11,11,.32)),url(../img/camo-dark.svg) 0 0/480px}
+/* Plain black background on every page. */
+body.site{background:#0b0b0b;color:var(--bone)}
+body.members{background:#0b0b0b}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--hot);color:var(--brand-ink);font-weight:800;text-decoration:none;text-transform:none}
 .btn:hover{filter:brightness(1.08)}
@@ -44,7 +42,6 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 .links a{text-decoration:none;font-weight:600;font-size:15px}
 @media(max-width:720px){.links a:not(.btn){display:none}}
 .hero{color:var(--bone);padding:44px 0 56px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-120px;top:-60px;width:620px;height:560px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 4 96 86H4Z' fill='none' stroke='%23888888' stroke-width='2.2'/%3E%3Cpath d='M58 30 84 86H32Z' fill='none' stroke='%23ffffff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.13;pointer-events:none}
 .hero .wrap{position:relative}
 .hero .brandmark{height:clamp(70px,12vw,120px);width:auto;display:block;margin-bottom:20px}
 .hero h1 em{font-style:normal;color:var(--hot-lit)}
