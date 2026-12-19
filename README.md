@@ -26,6 +26,9 @@ Barlow Condensed for numbers. Colours: black, off-white and sapphire `#2f62ad` (
 navy `#142339` and steel `#6f8096` as supporting tones (steel marks the strength block on the chart and metcons in the app).
 The grey urban camo (`img/camo-dark.svg`, `img/camo-light.svg`) is a seamless 480px tile used on the hero,
 programmes section, How it works (over navy), footer and the members-area header.
+The flowing-line accent (`img/ribbon-blue.svg`, an original looping-strand pattern inspired by the coaches'
+shoulder-to-shoulder tattoo) runs through camo strips (`.seam`) between the website's sections and under the
+members-area header, so it never sits behind text.
 
 ## Demo mode (now)
 

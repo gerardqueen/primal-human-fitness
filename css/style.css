@@ -1,6 +1,7 @@
 /* Primal Human Fitness PT: one stylesheet for the website and the members area. */
 /* Brand: black and white from the Primal Human logo (img/logo-white.png, img/logo-black.png), sapphire (from the brand photo) to make it pop,
-   navy and steel grey-blue as supporting tones, and grey urban camo (img/camo-dark.svg, img/camo-light.svg) on the bands. */
+   navy and steel grey-blue as supporting tones, grey urban camo (img/camo-dark.svg, img/camo-light.svg) on the bands, and a
+   repeating flowing-line accent (img/ribbon-blue.svg, img/ribbon-ink.svg) drawn through the camo. */
 :root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0b0b0b);--card:light-dark(#fff,#171717);--ink:light-dark(#0b0b0b,#f6f4ef);--mute:light-dark(#5c5a56,#a9a6a0);--line:light-dark(#dedad2,#2b2b2b);--band:#0b0b0b;--band2:#1a1a1a;--bone:#f6f4ef;--red:#d6332a;--hot:#2f62ad;--hot-lit:#5b8fe6;--navy:#142339;--blue:#2f62ad;--steel:#6f8096;--blue-ink:light-dark(#1f4f99,#8fb3e8);--blue-soft:light-dark(#e7eefa,#17263d);--ok:light-dark(#178a4c,#3cc07a);--soft:light-dark(#eaf0fb,#15213a)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -9,6 +10,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}a{color:inherit}
 :focus-visible{outline:3px solid var(--hot-lit);outline-offset:2px}
 [hidden]{display:none!important}
+/* Camo strip with the flowing-line accent running through it, between sections */
+.seam{height:150px;background:url(../img/ribbon-blue.svg) 0 50%/600px 150px repeat-x,linear-gradient(rgba(11,11,11,.2),rgba(11,11,11,.2)),url(../img/camo-dark.svg) 0 0/480px;border-top:1px solid #000;border-bottom:1px solid #000}
+.seam.thin{height:96px;background-size:384px 96px,auto,480px}
+@media(max-width:600px){.seam{height:110px;background-size:440px 110px,auto,480px}}
 .camo{background:linear-gradient(rgba(11,11,11,.5),rgba(11,11,11,.5)),url(../img/camo-dark.svg) 0 0/480px}
 .camo-navy{background:linear-gradient(rgba(20,35,57,.62),rgba(20,35,57,.7)),url(../img/camo-dark.svg) 0 0/480px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
@@ -192,3 +197,5 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 .tag.ok{background:var(--blue);color:#fff}
 .logline{font-size:15px;padding:8px 0;border-bottom:1px solid var(--line)}
 .logline small{color:var(--mute)}
+.seam.app-seam{height:56px;background-size:224px 56px,auto,480px;border-top:0}
+.app-mode .app-seam{display:none}
