@@ -22,8 +22,8 @@ Live: https://gerardqueen.github.io/primal-human-fitness/ (members: `app.html`)
 Taken from the Primal Human logo: `img/logo-white.png` and `img/logo-black.png` are cut from it with a
 transparent background, and `img/icon.png` is the logo's double-triangle "A" in orange and white. Headings
 use Permanent Marker (rough brush lettering like the logo, still easy to read), with Barlow for text and
-Barlow Condensed for numbers. Colours: black, off-white and blaze orange `#ff4f1a`, with sapphire `#2f62ad`
-and navy `#142339` as the second accent (blue marks the strength block on the chart and metcons in the app).
+Barlow Condensed for numbers. Colours: black, off-white and sapphire `#2f62ad` (lighter `#5b8fe6` for text on dark), from the brand photo, with
+navy `#142339` and steel `#6f8096` as supporting tones (steel marks the strength block on the chart and metcons in the app).
 The grey urban camo (`img/camo-dark.svg`, `img/camo-light.svg`) is a seamless 480px tile used on the hero,
 programmes section, How it works (over navy), footer and the members-area header.
 
