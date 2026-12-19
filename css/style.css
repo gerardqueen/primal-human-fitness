@@ -1,8 +1,9 @@
 /* Primal Human Fitness PT: one stylesheet for the website and the members area. */
 /* Brand: black and white from the Primal Human logo (img/logo-white.png, img/logo-black.png), sapphire (from the brand photo) to make it pop,
-   navy and steel grey-blue as supporting tones, grey urban camo (img/camo-dark.svg, img/camo-light.svg) on the bands, and a
-   tattoo-style flowing lines (img/tattoo-blue.svg, img/tattoo-ink.svg) running diagonally through the camo. */
+   navy and steel grey-blue as supporting tones, one continuous grey urban camo (img/camo-dark.svg) behind the whole page, and
+   tattoo-style lines (img/tattoo-page.svg, from tools/tattoo_pattern.py) running top left to bottom right across it. */
 :root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0b0b0b);--card:light-dark(#fff,#171717);--ink:light-dark(#0b0b0b,#f6f4ef);--mute:light-dark(#5c5a56,#a9a6a0);--line:light-dark(#dedad2,#2b2b2b);--band:#0b0b0b;--band2:#1a1a1a;--bone:#f6f4ef;--red:#d6332a;--hot:#2f62ad;--hot-lit:#5b8fe6;--navy:#142339;--blue:#2f62ad;--steel:#6f8096;--blue-ink:light-dark(#1f4f99,#8fb3e8);--blue-soft:light-dark(#e7eefa,#17263d);--ok:light-dark(#178a4c,#3cc07a);--soft:light-dark(#eaf0fb,#15213a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Permanent Marker","Barlow Condensed",Barlow,sans-serif;font-weight:400;line-height:1.12;margin:0;letter-spacing:.01em}
@@ -10,11 +11,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}a{color:inherit}
 :focus-visible{outline:3px solid var(--hot-lit);outline-offset:2px}
 [hidden]{display:none!important}
-/* Tattoo-style flowing lines (img/tattoo-*.svg) drawn over the camo: diagonal at ~30deg, uneven spacing */
-:root{--tat:1300px 960px}
-@media(max-width:700px){:root{--tat:980px 724px}}
-.camo{background:linear-gradient(rgba(11,11,11,.5),rgba(11,11,11,.5)),url(../img/camo-dark.svg) 0 0/480px}
-.camo-navy{background:linear-gradient(rgba(20,35,57,.62),rgba(20,35,57,.7)),url(../img/camo-dark.svg) 0 0/480px}
+/* One continuous background down the whole page, so there are no panel edges between sections:
+   camo tiles underneath, the tattoo-style lines on top (one tall layer, so their spacing never repeats). */
+:root{--tatw:1600px}
+@media(max-width:700px){:root{--tatw:1000px}}
+body.site{background:url(../img/tattoo-page.svg) top center/var(--tatw) auto no-repeat,linear-gradient(rgba(11,11,11,.32),rgba(11,11,11,.32)),url(../img/camo-dark.svg) 0 0/480px;color:var(--bone)}
+body.members{background:linear-gradient(rgba(11,11,11,.62),rgba(11,11,11,.62)),url(../img/tattoo-page.svg) top center/var(--tatw) auto no-repeat,url(../img/camo-dark.svg) 0 0/480px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--hot);color:#fff;font-weight:800;text-decoration:none;text-transform:none}
 .btn:hover{filter:brightness(1.08)}
@@ -33,12 +35,12 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- Website ---------- */
-.top{background:linear-gradient(rgba(11,11,11,.55),rgba(11,11,11,.55)),url(../img/camo-dark.svg) 0 0/480px;color:var(--bone);position:sticky;top:0;z-index:5;border-bottom:3px solid var(--hot)}
+.top{background:rgba(11,11,11,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--bone);position:sticky;top:0;z-index:5;border-bottom:3px solid var(--hot)}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .links{display:flex;gap:18px;margin-left:auto;align-items:center}
 .links a{text-decoration:none;font-weight:600;font-size:15px}
 @media(max-width:720px){.links a:not(.btn){display:none}}
-.hero{background:url(../img/tattoo-blue.svg) -120px 40px/var(--tat),linear-gradient(90deg,rgba(11,11,11,.62),rgba(11,11,11,.12)),url(../img/camo-dark.svg) 0 0/480px;color:var(--bone);padding:44px 0 56px;position:relative;overflow:hidden}
+.hero{color:var(--bone);padding:44px 0 56px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;right:-120px;top:-60px;width:620px;height:560px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 4 96 86H4Z' fill='none' stroke='%235b8fe6' stroke-width='2.2'/%3E%3Cpath d='M58 30 84 86H32Z' fill='none' stroke='%23ffffff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.13;pointer-events:none}
 .hero .wrap{position:relative}
 .hero .brandmark{height:clamp(70px,12vw,120px);width:auto;display:block;margin-bottom:20px}
@@ -47,7 +49,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 .hero h1{font-size:clamp(40px,6vw,64px);margin:0 0 16px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 .hero p{font-size:19px;color:#ecebe7;text-shadow:0 1px 3px rgba(0,0,0,.8);max-width:34em;margin:0 0 24px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.chart{background:rgba(16,16,16,.88);border:1px solid #2b2b2b;border-radius:16px;padding:20px;margin:0}
+.chart{background:rgba(14,14,14,.92);border:1px solid #2b2b2b;border-radius:16px;padding:20px;margin:0}
 .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px;font-weight:700;color:#a9a6a0;margin-bottom:28px}
 .phases span{border-top:3px solid #5a5a5a;padding-top:6px}
 .phases span:nth-child(2){border-color:var(--steel);color:#b4c0cf}
@@ -61,12 +63,8 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 .chart p{font-size:14px;color:#a9a6a0;margin:12px 0 0}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.bars{height:170px}}
 .sec{padding:60px 0}
-#programmes,#enquire{background:url(../img/tattoo-ink.svg) 90px -140px/var(--tat),linear-gradient(rgba(244,242,238,.25),rgba(244,242,238,.25)),url(../img/camo-light.svg) 0 0/480px}
-@media (prefers-color-scheme:dark){#programmes,#enquire{background:url(../img/tattoo-blue.svg) 90px -140px/var(--tat),linear-gradient(rgba(11,11,11,.45),rgba(11,11,11,.45)),url(../img/camo-dark.svg) 0 0/480px}}
-:root[data-theme=light] #programmes,:root[data-theme=light] #enquire{background:url(../img/tattoo-ink.svg) 90px -140px/var(--tat),linear-gradient(rgba(244,242,238,.25),rgba(244,242,238,.25)),url(../img/camo-light.svg) 0 0/480px}
-.sec h2{font-size:clamp(32px,4.5vw,46px);margin-bottom:10px}
-#programmes .lead,#enquire .lead{color:var(--ink);background:light-dark(rgba(244,242,238,.85),rgba(11,11,11,.75));display:inline-block;padding:6px 10px;border-radius:8px}
-.lead{font-size:19px;color:var(--mute);max-width:40em;margin:0 0 28px}
+.sec h2{font-size:clamp(32px,4.5vw,46px);margin-bottom:10px;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.lead{font-size:19px;color:#e4e2dd;max-width:40em;margin:0 0 28px;text-shadow:0 1px 4px rgba(0,0,0,.9)}
 .progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .pg{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--hot);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .pg h3{font-size:30px}
@@ -74,8 +72,8 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 .pg ul{margin:0;padding-left:18px;color:var(--mute)}
 .pg .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
 .pg .meta span{background:var(--bg);color:var(--mute);border-radius:8px;padding:4px 10px;font-weight:600;font-size:14px}
-.how{background:url(../img/tattoo-blue.svg) 200px -260px/var(--tat),linear-gradient(rgba(20,35,57,.62),rgba(20,35,57,.7)),url(../img/camo-dark.svg) 0 0/480px;color:var(--bone)}
-.how .lead{color:#b9c8de}
+.how{color:var(--bone)}
+.how .lead{color:#d3dbe7}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
 .st{background:rgba(8,14,24,.84);border:1px solid rgba(143,179,232,.18);border-radius:16px;padding:20px}
 .st b{display:block;font:400 44px/1 "Permanent Marker",sans-serif;color:var(--hot-lit);margin-bottom:8px}
@@ -85,12 +83,12 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 .enq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
 .enq form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 @media(max-width:820px){.enq .wrap{grid-template-columns:minmax(0,1fr)}}
-footer{text-shadow:0 1px 3px #000;background:url(../img/tattoo-blue.svg) -400px -700px/var(--tat),linear-gradient(rgba(11,11,11,.3),rgba(11,11,11,.3)),url(../img/camo-dark.svg) 0 0/480px;color:#a9a6a0;padding:28px 0;font-size:15px}
+footer{text-shadow:0 1px 3px #000;border-top:1px solid rgba(255,255,255,.08);color:#a9a6a0;padding:28px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 .prose{max-width:760px;padding-top:32px;padding-bottom:60px}.prose h1{font-size:44px;margin-bottom:12px}.prose h2{font-size:28px;margin:28px 0 8px}
 
 /* ---------- Members area ---------- */
-.ph{background:url(../img/tattoo-blue.svg) -60px -20px/var(--tat),linear-gradient(rgba(11,11,11,.25),rgba(11,11,11,.25)),url(../img/camo-dark.svg) 0 0/480px;color:var(--bone);padding:14px 0 0;border-bottom:3px solid var(--hot)}
+.ph{color:var(--bone);padding:14px 0 0;border-bottom:3px solid var(--hot)}
 .pw{max-width:820px;margin:0 auto;padding:0 16px}
 .coach .pw{max-width:1180px}
 .ph .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -100,7 +98,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 .tabs{display:flex;overflow-x:auto;margin-top:10px}
 .tabs button{flex:1 0 auto;border:0;background:none;color:var(--bone);opacity:.7;padding:12px 14px;min-height:46px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
 .tabs button[aria-selected=true]{opacity:1;border-color:var(--hot-lit)}
-.app-mode .tabs{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(rgba(11,11,11,.45),rgba(11,11,11,.45)),url(../img/camo-dark.svg) 0 0/480px;z-index:6;margin:0;padding-bottom:env(safe-area-inset-bottom)}
+.app-mode .tabs{background:rgba(11,11,11,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);position:fixed;bottom:0;left:0;right:0;z-index:6;margin:0;padding-bottom:env(safe-area-inset-bottom)}
 .app-mode #pane{padding-bottom:90px}
 #pane{padding-top:18px;padding-bottom:60px}
 .login{max-width:420px;margin:40px auto;display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}

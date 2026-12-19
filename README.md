@@ -24,12 +24,13 @@ transparent background, and `img/icon.png` is the logo's double-triangle "A" in 
 use Permanent Marker (rough brush lettering like the logo, still easy to read), with Barlow for text and
 Barlow Condensed for numbers. Colours: black, off-white and sapphire `#2f62ad` (lighter `#5b8fe6` for text on dark), from the brand photo, with
 navy `#142339` and steel `#6f8096` as supporting tones (steel marks the strength block on the chart and metcons in the app).
-The grey urban camo (`img/camo-dark.svg`, `img/camo-light.svg`) is a seamless 480px tile used on the hero,
-programmes section, How it works (over navy), footer and the members-area header.
-The tattoo-style accent (`img/tattoo-blue.svg` on dark camo, `img/tattoo-ink.svg` on light camo) is an original
-pattern modelled on the coaches' shoulder-to-shoulder tattoo: a smoky ribbon of thin strands with rounded S-bends,
-a curl where it starts and a wispy tail, drifting down to the right at about 30° (measured from the photo). It
-repeats through the camo at uneven gaps. `tools/tattoo_pattern.py` regenerates it (change seeds, spacing or angle there).
+The grey urban camo (`img/camo-dark.svg`, a seamless 480px tile) is one continuous background behind the whole
+page (`body.site`, `body.members`), so there are no panel edges between sections. The site is always dark.
+The tattoo-style lines (`img/tattoo-page.svg`) are one tall, non-repeating layer over the camo. Its "signature" lines
+are plotted point by point from the coaches' shoulder-to-shoulder tattoo (wispy start, curl, hooked first loop,
+leaning S-bends, overhanging loop, long tail), falling top left to bottom right at about 25–30°, with fine strands
+that drift apart and cross. Shorter strands in the same style sit between them at uneven gaps. Regenerate with
+`python3 tools/tattoo_pattern.py` (positions in `SIGS` and `LOOSE`).
 
 ## Demo mode (now)
 
