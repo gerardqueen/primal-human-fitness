@@ -4,7 +4,7 @@ import { CURVE } from './seed.js';
 import { esc } from './calc.js';
 
 document.getElementById('bars').innerHTML = CURVE.map((v, i) =>
-  `<div class="${i === 11 ? 'pk' : i === 3 || i === 7 ? 'dl' : ''}" style="height:${(v - 40) / 60 * 100}%"><b>${v}</b></div>`).join('');
+  `<div class="${i < 4 ? 'v' : i < 8 ? 's' : 'p'}${i === 11 ? ' pk' : ''}${i === 3 || i === 7 ? ' dl' : ''}" style="height:${(v - 40) / 60 * 100}%"><b>${v}</b></div>`).join('');
 document.getElementById('wk').innerHTML = CURVE.map((v, i) => `<span>${i === 11 ? 'Test' : 'W' + (i + 1)}</span>`).join('');
 
 const progs = await publicProgrammes();

@@ -56,7 +56,7 @@ function metconBlock(b, i, ctx) {
   const sel = ctx.mcSel[b.id] || b.lines?.[0]?.mv;
   const title = `${b.format}${b.mins ? ' ' + b.mins + (b.format === 'For time' ? ' min cap' : ' min') : ''}${b.rounds ? ' · ' + b.rounds + ' rounds' : ''}`;
   const score = m.saved ? (b.format === 'AMRAP' ? `${m.rd || 0}+${m.rp || 0}` : b.format === 'For time' ? (m.time || '✓') : '✓') : '–';
-  let h = `<section class="blk ${m.saved ? 'fin' : ''}"><button class="bh" data-act="toggle" data-b="${b.id}" aria-expanded="${open}"><span class="let">${LETTERS[i]}</span><span><h3>Metcon · ${esc(title)}</h3><p>${(b.lines || []).map((l) => esc(l.reps + ' ' + mvName(ctx, l.mv))).join(' · ')}</p></span><span class="cnt">${ctx.readonly ? '' : esc(score)}</span></button>`;
+  let h = `<section class="blk ${m.saved ? 'fin' : ''}"><button class="bh" data-act="toggle" data-b="${b.id}" aria-expanded="${open}"><span class="let mc">${LETTERS[i]}</span><span><h3>Metcon · ${esc(title)}</h3><p>${(b.lines || []).map((l) => esc(l.reps + ' ' + mvName(ctx, l.mv))).join(' · ')}</p></span><span class="cnt">${ctx.readonly ? '' : esc(score)}</span></button>`;
   if (!open) return h + '</section>';
   h += '<div class="bd">';
   if (b.cue) h += `<p class="cue">${esc(b.cue)}</p>`;
