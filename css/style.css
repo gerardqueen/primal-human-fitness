@@ -2,7 +2,13 @@
 /* Brand: black and white from the Primal Human logo (img/logo-white.png, img/logo-black.png), sapphire (from the brand photo) to make it pop,
    navy and steel grey-blue as supporting tones, one continuous grey urban camo (img/camo-dark.svg) behind the whole page, and
    tattoo-style lines (img/tattoo-page.svg, from tools/tattoo_pattern.py) running top left to bottom right across it. */
-:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0b0b0b);--card:light-dark(#fff,#171717);--ink:light-dark(#0b0b0b,#f6f4ef);--mute:light-dark(#5c5a56,#a9a6a0);--line:light-dark(#dedad2,#2b2b2b);--band:#0b0b0b;--band2:#1a1a1a;--bone:#f6f4ef;--red:#d6332a;--hot:#2f62ad;--hot-lit:#5b8fe6;--navy:#142339;--blue:#2f62ad;--steel:#6f8096;--blue-ink:light-dark(#1f4f99,#8fb3e8);--blue-soft:light-dark(#e7eefa,#17263d);--ok:light-dark(#178a4c,#3cc07a);--soft:light-dark(#eaf0fb,#15213a)}
+:root{
+  /* BRAND COLOUR SWITCH. Sapphire now. For yellow, swap these three lines for the yellow ones below
+     (and the button text colour), nothing else needs changing:
+     --brand:#f2b705;--brand-lit:#ffcd29;--brand-ink:#0b0b0b;--tattoo:url(../img/tattoo-page-yellow.svg); */
+  --brand:#2f62ad;--brand-lit:#5b8fe6;--brand-ink:#fff;--tattoo:url(../img/tattoo-page.svg);
+}
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0b0b0b);--card:light-dark(#fff,#171717);--ink:light-dark(#0b0b0b,#f6f4ef);--mute:light-dark(#5c5a56,#a9a6a0);--line:light-dark(#dedad2,#2b2b2b);--band:#0b0b0b;--band2:#1a1a1a;--bone:#f6f4ef;--red:#d6332a;--hot:var(--brand);--hot-lit:var(--brand-lit);--navy:#142339;--blue:#2f62ad;--steel:#6f8096;--blue-ink:light-dark(#1f4f99,#8fb3e8);--blue-soft:light-dark(#e7eefa,#17263d);--ok:light-dark(#178a4c,#3cc07a);--soft:light-dark(#eaf0fb,#15213a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -15,10 +21,12 @@ button{cursor:pointer}a{color:inherit}
    camo tiles underneath, the tattoo-style lines on top (one tall layer, so their spacing never repeats). */
 :root{--tatw:1600px}
 @media(max-width:700px){:root{--tatw:1000px}}
-body.site{background:url(../img/tattoo-page.svg) top center/var(--tatw) auto no-repeat,linear-gradient(rgba(11,11,11,.32),rgba(11,11,11,.32)),url(../img/camo-dark.svg) 0 0/480px;color:var(--bone)}
-body.members{background:linear-gradient(rgba(11,11,11,.62),rgba(11,11,11,.62)),url(../img/tattoo-page.svg) top center/var(--tatw) auto no-repeat,url(../img/camo-dark.svg) 0 0/480px}
+body.site{background:var(--tattoo) top center/var(--tatw) auto no-repeat,linear-gradient(rgba(11,11,11,.32),rgba(11,11,11,.32)),url(../img/camo-dark.svg) 0 0/480px;color:var(--bone)}
+body.members{background:linear-gradient(rgba(11,11,11,.62),rgba(11,11,11,.62)),var(--tattoo) top center/var(--tatw) auto no-repeat,url(../img/camo-dark.svg) 0 0/480px}
+/* Login screens (members and coaches): the lines at full strength, as on the website */
+body.members.signed-out{background:var(--tattoo) top center/var(--tatw) auto no-repeat,linear-gradient(rgba(11,11,11,.32),rgba(11,11,11,.32)),url(../img/camo-dark.svg) 0 0/480px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--hot);color:#fff;font-weight:800;text-decoration:none;text-transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--hot);color:var(--brand-ink);font-weight:800;text-decoration:none;text-transform:none}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:none;border:2px solid currentColor;color:inherit}
 .btn.sm{min-height:40px;padding:0 14px;font-size:15px}
@@ -41,7 +49,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 .links a{text-decoration:none;font-weight:600;font-size:15px}
 @media(max-width:720px){.links a:not(.btn){display:none}}
 .hero{color:var(--bone);padding:44px 0 56px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-120px;top:-60px;width:620px;height:560px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 4 96 86H4Z' fill='none' stroke='%235b8fe6' stroke-width='2.2'/%3E%3Cpath d='M58 30 84 86H32Z' fill='none' stroke='%23ffffff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.13;pointer-events:none}
+.hero::before{content:"";position:absolute;right:-120px;top:-60px;width:620px;height:560px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 4 96 86H4Z' fill='none' stroke='%23888888' stroke-width='2.2'/%3E%3Cpath d='M58 30 84 86H32Z' fill='none' stroke='%23ffffff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.13;pointer-events:none}
 .hero .wrap{position:relative}
 .hero .brandmark{height:clamp(70px,12vw,120px);width:auto;display:block;margin-bottom:20px}
 .hero h1 em{font-style:normal;color:var(--hot-lit)}
@@ -112,15 +120,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 .wstrip button b{display:block;font:700 19px "Barlow Condensed",sans-serif;color:var(--ink)}
 .wstrip button.has b::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--hot);margin:2px auto 0}
 .wstrip button.done b::after{background:var(--ok)}
-.wstrip button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
-.wstrip button[aria-pressed=true] b{color:#fff}
-.wstrip button[aria-pressed=true].has b::after{background:#fff}
+.wstrip button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--brand-ink)}
+.wstrip button[aria-pressed=true] b{color:var(--brand-ink)}
+.wstrip button[aria-pressed=true].has b::after{background:var(--brand-ink)}
 .wstrip .nav{font-size:20px;color:var(--ink)}
 .wstrip button[aria-current=date]{box-shadow:inset 0 0 0 2px var(--steel)}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mute)}
 .blk{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
 .bh{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:14px;min-height:72px}
-.let{width:44px;height:44px;border-radius:10px;background:var(--hot);color:#fff;display:grid;place-items:center;font:400 24px "Permanent Marker",sans-serif}
+.let{width:44px;height:44px;border-radius:10px;background:var(--hot);color:var(--brand-ink);display:grid;place-items:center;font:400 24px "Permanent Marker",sans-serif}
 .let.mc{background:var(--steel);color:#fff}
 .blk.fin .let{background:var(--ok);color:#fff}
 .bh h3{font-size:24px}
@@ -161,7 +169,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 .seg button{border:0;background:none;padding:0 14px;min-height:44px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin:12px 0}
-.save{min-height:44px;border:0;border-radius:10px;background:var(--hot);color:#fff;font-weight:700;padding:0 18px;width:100%;margin-top:4px}
+.save{min-height:44px;border:0;border-radius:10px;background:var(--hot);color:var(--brand-ink);font-weight:700;padding:0 18px;width:100%;margin-top:4px}
 .save.ok{background:var(--ok)}
 .mx{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:18px}
 .opt{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:18px 0 6px;font-weight:600}
@@ -173,7 +181,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600}
 .chips button.has{border-color:var(--blue);color:var(--blue-ink)}
-.chips button[aria-pressed=true]{background:var(--hot);color:#fff;border-color:var(--hot)}
+.chips button[aria-pressed=true]{background:var(--hot);color:var(--brand-ink);border-color:var(--hot)}
 .builder{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:900px){.builder{grid-template-columns:minmax(0,1fr)}}
 .preview{position:sticky;top:12px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px;max-height:calc(100vh - 24px);overflow:auto}

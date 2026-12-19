@@ -32,6 +32,12 @@ leaning S-bends, overhanging loop, long tail), falling top left to bottom right 
 that drift apart and cross. Shorter strands in the same style sit between them at uneven gaps. Regenerate with
 `python3 tools/tattoo_pattern.py` (positions in `SIGS` and `LOOSE`).
 
+### Switching the brand colour (sapphire or yellow)
+
+The colour is one switch at the top of `css/style.css`: `--brand`, `--brand-lit`, `--brand-ink` (text on brand
+buttons) and `--tattoo` (which line layer to use). The yellow values are written in the comment above them, and
+`img/tattoo-page-yellow.svg` is already made. The camo, tattoo lines and logo run through every page, the logins included.
+
 ## Demo mode (now)
 
 `js/config.js` has no Supabase project yet, so the site runs in **demo mode**: the members page offers

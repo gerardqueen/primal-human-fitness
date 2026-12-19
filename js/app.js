@@ -20,6 +20,7 @@ document.addEventListener('click', (e) => { if (e.target.id === 'demo-reset') { 
 
 // ---------- Sign-in ----------
 function showLogin(mode = 'in', msg = '') {
+  document.body.classList.add('signed-out');
   $('tabs').innerHTML = ''; $('who').textContent = ''; $('signout').hidden = true;
   if (DEMO) {
     pane.innerHTML = `<div class="login"><h2>Member login</h2><p class="hint">Demo mode: pick who to look round as. No password needed.</p>
@@ -72,6 +73,7 @@ async function start() {
   try {
     S.me = await D.me();
     if (!S.me) return showLogin();
+    document.body.classList.remove('signed-out');
     $('who').textContent = S.me.name || S.me.email; $('signout').hidden = false;
     if (S.me.active === false) { pane.innerHTML = '<div class="empty">Your account is switched off. Speak to your coach.</div>'; return; }
     await loadAthlete();
