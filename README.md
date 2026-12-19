@@ -20,23 +20,18 @@ Live: https://gerardqueen.github.io/primal-human-fitness/ (members: `app.html`)
 ## Branding
 
 Taken from the Primal Human logo: `img/logo-white.png` and `img/logo-black.png` are cut from it with a
-transparent background, and `img/icon.png` is the logo's double-triangle "A" in orange and white. Headings
+transparent background, and `img/icon.png` is the logo's double-triangle "A" in yellow and white. Headings
 use Permanent Marker (rough brush lettering like the logo, still easy to read), with Barlow for text and
-Barlow Condensed for numbers. Colours: black, off-white and sapphire `#2f62ad` (lighter `#5b8fe6` for text on dark), from the brand photo, with
-navy `#142339` and steel `#6f8096` as supporting tones (steel marks the strength block on the chart and metcons in the app).
+Barlow Condensed for numbers. Colours: black, off-white and golden yellow `#ffd200`, sampled from the Primal Human T-shirt print, with steel
+`#6f8096` as a quiet supporting tone (it marks the strength block on the chart and metcons in the app).
 The grey urban camo (`img/camo-dark.svg`, a seamless 480px tile) is one continuous background behind the whole
 page (`body.site`, `body.members`), so there are no panel edges between sections. The site is always dark.
-The tattoo-style lines (`img/tattoo-page.svg`) are one tall, non-repeating layer over the camo. Its "signature" lines
-are plotted point by point from the coaches' shoulder-to-shoulder tattoo (wispy start, curl, hooked first loop,
-leaning S-bends, overhanging loop, long tail), falling top left to bottom right at about 25–30°, with fine strands
-that drift apart and cross. Shorter strands in the same style sit between them at uneven gaps. Regenerate with
-`python3 tools/tattoo_pattern.py` (positions in `SIGS` and `LOOSE`).
 
-### Switching the brand colour (sapphire or yellow)
+### Changing the brand colour
 
-The colour is one switch at the top of `css/style.css`: `--brand`, `--brand-lit`, `--brand-ink` (text on brand
-buttons) and `--tattoo` (which line layer to use). The yellow values are written in the comment above them, and
-`img/tattoo-page-yellow.svg` is already made. The camo, tattoo lines and logo run through every page, the logins included.
+The colour is set once at the top of `css/style.css` (`--brand`, `--brand-lit`, `--brand-ink`) and everything follows.
+The camo and logo run through every page, the logins included. (`tools/tattoo_pattern.py` can still draw the
+tattoo-style lines that were tried and taken out, if they're ever wanted back.)
 
 ## Demo mode (now)
 
