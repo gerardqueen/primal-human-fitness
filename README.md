@@ -17,6 +17,13 @@ Live: https://gerardqueen.github.io/primal-human-fitness/ (members: `app.html`)
 | `js/data.js` | Reads and writes Supabase, or this browser's storage in demo mode |
 | `supabase/001_schema.sql` | Tables, access rules and sign-up handling |
 
+## Branding
+
+Taken from the Primal Human logo: `img/logo-white.png` and `img/logo-black.png` are cut from it with a
+transparent background, and `img/icon.png` is the logo's double-triangle "A" in orange and white. Headings
+use Permanent Marker (rough brush lettering like the logo, still easy to read), with Barlow for text and
+Barlow Condensed for numbers. Colours: black, off-white and blaze orange `#ff4f1a`.
+
 ## Demo mode (now)
 
 `js/config.js` has no Supabase project yet, so the site runs in **demo mode**: the members page offers
